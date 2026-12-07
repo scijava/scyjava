@@ -91,7 +91,7 @@ def jclass(data):
         if isinstance(data, jpype.JClass):
             # JPype object representing a static-style class -- case (B) above.
             return data.class_
-    elif mode == Mode.JEP:
+    elif mode == Mode.JEP:  # noqa: SIM102
         if str(type(data.getClass())) == "<class 'jep.PyJClass'>":
             # Jep object representing a static-style class -- case (B) above.
             raise ValueError(

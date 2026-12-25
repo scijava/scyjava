@@ -48,7 +48,9 @@ def enable_python_scripting(context):
 
         def _writer(self):
             ctx = self._thread_to_context.get(threading.currentThread())
-            return self._std_default if ctx is None else ctx.getWriter()
+            writer = None if ctx is None else ctx.getWriter()
+            # A script context may have no writer, e.g. in headless Fiji.
+            return self._std_default if writer is None else writer
 
     stdoutContextWriter = ScriptContextWriter(sys.stdout)
 
